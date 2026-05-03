@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>For Mermaura ❤️</title>
+
+<style>
+body {
+    margin:0;
+    overflow:hidden;
+    background: radial-gradient(circle, #ff4d6d, #c9184a);
+    font-family: Arial;
+    text-align:center;
+}
+
+/* العداد */
+#countdown {
+    font-size:120px;
+    color:white;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* الرئيسي */
+#main {
+    display:none;
+}
+
+/* اسم منور */
+.glow {
+    font-size:80px;
+    color:#fff;
+    text-shadow: 0 0 20px #fff, 0 0 40px #ff4d6d;
+}
+
+/* قلب */
+.big-heart {
+    font-size:130px;
+    animation: pulse 1s infinite;
+    cursor:pointer;
+}
+
+@keyframes pulse {
+    0% {transform:scale(1);}
+    50% {transform:scale(1.3);}
+    100% {transform:scale(1);}
+}
+
+/* عناصر */
+.heart, .flower, .teddy {
+    position:absolute;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    0% {transform:translateY(100vh);}
+    100% {transform:translateY(-10vh);}
+}
+
+/* الرسائل */
+#messageScreen {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background: rgba(0,0,0,0.4);
+    color:white;
+    font-size:36px;
+    font-weight:bold;
+    padding:25px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9bce6c.mp3?filename=romantic-ambient-piano-110624.mp3">
+</audio>
+
+<!-- العداد -->
+<div id="countdown">5</div>
+
+<!-- الرئيسي -->
+<div id="main">
+
+    <h1 class="glow">مرمــــورة ❤️</h1>
+
+    <div class="big-heart" onclick="explodeHeart(this)">❤️</div>
+
+    <h2 style="color:white;">Happy Birthday 🎂</h2>
+
+    <button onclick="showMessage()" style="padding:15px 30px;font-size:20px;border:none;border-radius:20px;background:red;color:white;">
+        Message 💌
+    </button>
+
+</div>
+
+<!-- الرسائل -->
+<div id="messageScreen">
+    <div id="msgText"></div>
+</div>
+
+<script>
+
+/* ديكورات */
+function create(symbol, cls, count){
+    for(let i=0;i<count;i++){
+        let el=document.createElement("div");
+        el.className=cls;
+        el.innerHTML=symbol;
+        el.style.left=Math.random()*100+"%";
+        el.style.fontSize=(18+Math.random()*30)+"px";
+        el.style.animationDuration=(3+Math.random()*5)+"s";
+        document.body.appendChild(el);
+    }
+}
+
+create("❤️","heart",40);
+create("🌹","flower",25);
+create("🧸","teddy",20);
+
+/* العداد */
+let count=5;
+let cd=document.getElementById("countdown");
+
+let timer=setInterval(()=>{
+    count--;
+    cd.innerText=count;
+
+    if(count==0){
+        clearInterval(timer);
+        start();
+    }
+},1000);
+
+/* البداية */
+function start(){
+    cd.style.display="none";
+    document.getElementById("main").style.display="block";
+
+    // تشغيل الموسيقى تلقائي بعد العداد
+    let music=document.getElementById("music");
+    music.play().catch(()=>{});
+}
+
+/* قلب */
+function explodeHeart(el){
+    el.style.transform="scale(2)";
+    el.style.opacity="0";
+    setTimeout(()=>{el.style.display="none";},500);
+}
+
+/* رسائل */
+let messages=[
+"مرمورة ❤️ بحبك اوي اوي اوي ومليش غيرك",
+"كل سنة وانتي حياتي وبنوتي وقلبي ❤️",
+"مش مصدق انك من نصيبي يا اجمل حاجة 🫦❤️",
+"أنا مليش غيرك فالدنيا يا مرمورة قلبي ❤️",
+"❤️ I Love You مرمورة ❤️"
+];
+
+let index=0;
+
+function showMessage(){
+    document.getElementById("messageScreen").style.display="flex";
+    document.getElementById("msgText").innerText=messages[index];
+}
+
+/* التنقل باللمس */
+document.addEventListener("click", function(){
+    let screen=document.getElementById("messageScreen");
+
+    if(screen.style.display==="flex"){
+        index++;
+
+        if(index < messages.length){
+            document.getElementById("msgText").innerText=messages[index];
+        } else {
+            document.getElementById("msgText").innerHTML="❤️ نهاية الحب ❤️";
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
